@@ -130,7 +130,6 @@ a { color: inherit; }
 }
 .hero-image {
   position: relative; width: 115%; max-width: 500px; height: auto; display: block;
-  mix-blend-mode: multiply; /* lets the photo's white ground take the page's cream */
 }
 .photo-cutout { position: relative; width: 78%; aspect-ratio: 2 / 3.3; background: rgba(233,231,227,.8); border-radius: 120px 120px 12px 12px; }
 .hero-right { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
@@ -285,18 +284,15 @@ a { color: inherit; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @keyframes slide-down { from { transform: translateY(-100%); } to { transform: none; } }
 
-.announce { animation: slide-down .5s ease-out both; }
-.site-header { animation: rise .6s .1s ease-out both; }
-.hero h1 { animation: rise .7s .2s ease-out both; }
+.site-header { animation: rise .6s 1.05s ease-out both; }
 .hero h1 .accent { display: inline-block; animation: blink 2.4s 1.2s ease-in-out infinite; }
-.hero-sub { animation: rise .7s .35s ease-out both; }
-.photo-thumb { animation: rise .7s .5s ease-out both; }
-.hero-left .btn { animation: rise .7s .6s ease-out both; }
-.hero-image { animation: pop .9s .3s cubic-bezier(.2,.8,.2,1.2) both, float 6s 1.4s ease-in-out infinite; }
+.hero-sub { animation: rise .7s 1.35s ease-out both; }
+.photo-thumb { animation: rise .7s 1.50s ease-out both; }
+.hero-left .btn { animation: rise .7s 1.60s ease-out both; }
 .hero-blob { animation: pulse 5s ease-in-out infinite; }
-.hero-note { animation: rise .7s .45s ease-out both; }
-.hero-thumbs { animation: rise .7s .6s ease-out both; }
-.hero-tag { animation: rise .7s .75s ease-out both; }
+.hero-note { animation: rise .7s 1.45s ease-out both; }
+.hero-thumbs { animation: rise .7s 1.60s ease-out both; }
+.hero-tag { animation: rise .7s 1.75s ease-out both; }
 
 /* Scroll reveal: JS adds .reveal, then .is-visible when in view */
 .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease-out, transform .7s ease-out; transition-delay: calc(var(--i, 0) * 90ms); }
@@ -327,4 +323,75 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- Richer motion ---------- */
+:root { --ease-out: cubic-bezier(.16,1,.3,1); }
+
+/* Page-load intro */
+.intro {
+  position: fixed; inset: 0; z-index: 200; background: var(--frame);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  animation: intro-out .9s 1s var(--ease-out) forwards;
+  pointer-events: none;
+}
+.intro-word { font: 400 clamp(40px, 8vw, 88px)/1 var(--display); color: var(--cream); animation: rise .8s .1s var(--ease-out) both; }
+.intro-line { width: 160px; height: 2px; background: var(--cream); transform-origin: left; animation: draw .8s .3s var(--ease-out) both; }
+@keyframes intro-out { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Marquee in the top bar */
+.announce { padding: 10px 0; overflow: hidden; }
+.marquee-track, .ticker-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.marquee-run, .ticker-run { display: flex; align-items: center; flex: none; }
+.marquee-run span { padding: 0 18px; white-space: nowrap; }
+.marquee-run .dot, .ticker-run .dot { color: var(--red); }
+.announce:hover .marquee-track, .ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Ticker band between sections */
+.ticker {
+  overflow: hidden; background: var(--brown); color: var(--cream);
+  transform: rotate(-1.5deg); margin: 48px -20px 8px; padding: 14px 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+}
+.ticker-track { animation-duration: 36s; animation-direction: reverse; }
+.ticker-run span { font: 400 30px/1 var(--display); padding: 0 22px; white-space: nowrap; }
+
+/* Headline word mask reveal */
+.hero h1.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.hero h1.split .w > span { display: inline-block; animation: word-up 1s var(--ease-out) both; }
+.hero h1.split .w:nth-child(1) > span { animation-delay: 1.15s; }
+.hero h1.split .w:nth-child(2) > span { animation-delay: 1.27s; }
+.hero h1.split .w:nth-child(3) > span { animation-delay: 1.39s; }
+@keyframes word-up { from { transform: translateY(105%) rotate(4deg); } to { transform: none; } }
+
+/* Hero image: soft spin-in, then float. Parallax goes on the wrapper. */
+.hero-image { animation: pop 1.1s 1.3s var(--ease-out) both, float 6s 2.5s ease-in-out infinite; }
+.story-main img, .why-photo img, .contact-photo img { will-change: transform; }
+
+/* Clip reveal for photos on scroll */
+.js .clip { clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
+.js .clip.is-visible { clip-path: inset(0 0 0 0); }
+.js .clip img { transform: scale(1.18); transition: transform 1.4s var(--ease-out); }
+.js .clip.is-visible img { transform: scale(1); }
+
+/* Headings: red rule draws in under section titles */
+.section-title, .display-title { position: relative; }
+.js .section-title::after {
+  content: ""; display: block; width: 48px; height: 2px; margin-top: 8px; background: var(--red);
+  transform: scaleX(0); transform-origin: left; transition: transform .9s .3s var(--ease-out);
+}
+.js .is-visible.section-title::after, .js .section-title.done::after { transform: scaleX(1); }
+
+/* Product tilt (JS sets --rx/--ry) */
+.product { perspective: 800px; }
+.product .photo { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.product:hover .photo { transform: translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .js .clip { clip-path: none; }
+  .js .clip img { transform: none; }
+  .marquee-track, .ticker-track { animation: none !important; }
 }
