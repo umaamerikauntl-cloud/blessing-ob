@@ -104,7 +104,9 @@ a { color: inherit; }
   background: var(--photo); border-radius: var(--radius);
   display: flex; align-items: center; justify-content: center; overflow: hidden;
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.photo-product { background: #fff; }
+.photo-product img { object-fit: contain; object-position: center; }
 .photo-note { color: var(--muted); font: 500 13px/18px var(--sans); text-align: center; padding: 8px; }
 .photo-framed { border: 1.5px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.08); background-color: #f3f1ee; }
 
