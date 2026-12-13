@@ -1,4 +1,4 @@
-// Mobile menu, category filter and footer year.
+// Mobile menu and footer year.
 (function () {
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
@@ -23,24 +23,6 @@
       closeMenu();
       toggle.focus();
     }
-  });
-
-  // Category filter
-  var buttons = document.querySelectorAll('.category');
-  var products = document.querySelectorAll('.product');
-
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var filter = btn.dataset.filter;
-      buttons.forEach(function (b) {
-        var active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      products.forEach(function (p) {
-        p.hidden = filter !== 'all' && p.dataset.category !== filter;
-      });
-    });
   });
 
   var year = document.getElementById('year');
