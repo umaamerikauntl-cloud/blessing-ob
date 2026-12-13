@@ -167,6 +167,23 @@ a { color: inherit; }
 .story-text p { font: 400 14px/1.6 var(--sans); margin-bottom: 14px; max-width: 280px; }
 .story-text .more-link { margin-top: 12px; }
 
+/* Owner */
+.band#owner { padding-top: 72px; }
+.owner {
+  display: flex; align-items: center; gap: 32px;
+  border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line);
+  padding-top: 32px; padding-bottom: 32px;
+}
+.owner-mark {
+  flex: none; width: 120px; height: 120px; border-radius: 50%;
+  background: var(--frame); color: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font: 400 44px/1 var(--display);
+}
+.owner .owner-label { text-align: left; color: var(--frame); }
+.owner-text .display-title { font-size: 36px; margin-bottom: 10px; }
+.owner-text p:last-child { max-width: 560px; }
+
 /* Why us */
 .band#why { padding-top: 72px; }
 .why-grid { display: grid; grid-template-columns: 0.42fr 1fr; gap: 24px; align-items: start; }
@@ -255,4 +272,7 @@ a { color: inherit; }
   .story-row { grid-template-columns: 1fr; gap: 24px; }
   .story-text p { max-width: none; }
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .owner { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .owner-mark { width: 88px; height: 88px; font-size: 32px; }
+  .owner-text .display-title { font-size: 28px; }
 }
