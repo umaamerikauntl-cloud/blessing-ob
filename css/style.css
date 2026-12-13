@@ -276,3 +276,55 @@ a { color: inherit; }
   .owner-mark { width: 88px; height: 88px; font-size: 32px; }
   .owner-text .display-title { font-size: 28px; }
 }
+
+/* ---------- Motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.88) rotate(-4deg); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .9; } 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes slide-down { from { transform: translateY(-100%); } to { transform: none; } }
+
+.announce { animation: slide-down .5s ease-out both; }
+.site-header { animation: rise .6s .1s ease-out both; }
+.hero h1 { animation: rise .7s .2s ease-out both; }
+.hero h1 .accent { display: inline-block; animation: blink 2.4s 1.2s ease-in-out infinite; }
+.hero-sub { animation: rise .7s .35s ease-out both; }
+.photo-thumb { animation: rise .7s .5s ease-out both; }
+.hero-left .btn { animation: rise .7s .6s ease-out both; }
+.hero-image { animation: pop .9s .3s cubic-bezier(.2,.8,.2,1.2) both, float 6s 1.4s ease-in-out infinite; }
+.hero-blob { animation: pulse 5s ease-in-out infinite; }
+.hero-note { animation: rise .7s .45s ease-out both; }
+.hero-thumbs { animation: rise .7s .6s ease-out both; }
+.hero-tag { animation: rise .7s .75s ease-out both; }
+
+/* Scroll reveal: JS adds .reveal, then .is-visible when in view */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease-out, transform .7s ease-out; transition-delay: calc(var(--i, 0) * 90ms); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Hover motion */
+.product .photo { transition: transform .3s ease, box-shadow .3s ease; }
+.product .photo img { transition: transform .5s ease; }
+.product:hover .photo { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,.14); }
+.product:hover .photo img { transform: scale(1.05); }
+.photo-framed { transition: transform .4s ease, box-shadow .4s ease; }
+.photo-framed img { transition: transform .6s ease; }
+.photo-framed:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 30px rgba(0,0,0,.14); }
+.photo-framed:hover img { transform: scale(1.04); }
+.more-link::before, .more-link::after { transition: transform .25s ease; }
+.more-link:hover::before, .more-link:hover::after { transform: translateX(8px); }
+.more-link:hover::before { transform: translateX(8px) rotate(45deg); }
+.site-nav a { position: relative; }
+.site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1.5px; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.site-nav a:hover::after, .site-nav a:focus-visible::after { transform: scaleX(1); }
+.site-nav a:hover, .site-nav a:focus-visible { text-decoration: none; }
+.owner-mark { transition: transform .4s ease; }
+.owner:hover .owner-mark { transform: rotate(-8deg) scale(1.05); }
+.checklist li::before { transition: transform .25s ease; }
+.checklist li:hover::before { transform: scale(1.5); }
+.btn-dark:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
